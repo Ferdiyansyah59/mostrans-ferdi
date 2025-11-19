@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args: NEXT_PUBLIC_API_ROUTE=https://rickandmortyapi.com/graphql
+    ports:
+      - "18185:18185"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    container_name: mostrans-fe
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
